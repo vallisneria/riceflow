@@ -2,7 +2,7 @@ name: Inspect Schedule
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "3,13,23,33,43,53 * * * *"
       timezone: Asia/Seoul
 
 permissions:
