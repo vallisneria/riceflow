@@ -1,0 +1,32 @@
+name: Riceflow
+description: Compute Airflow-style data intervals from a GitHub Actions schedule.
+inputs:
+  cron:
+    description: Five-field cron expression.
+    default: ${{ github.event.schedule }}
+  timezone:
+    description: IANA time zone used by the schedule.
+    default: UTC
+  logical_date:
+    description: Local date (YYYY-MM-DD) or exact interval start (ISO 8601 with offset).
+  token:
+    description: Token with actions:read access to the current workflow run.
+    default: ${{ github.token }}
+outputs:
+  logical_date:
+    description: Interval start as an ISO 8601 timestamp with offset.
+  data_interval_start:
+    description: Inclusive interval start.
+  data_interval_end:
+    description: Exclusive interval end.
+  ds:
+    description: Local start date (YYYY-MM-DD).
+  ds_nodash:
+    description: Local start date (YYYYMMDD).
+  ts:
+    description: ISO 8601 interval start with offset, identical to logical_date.
+  ts_nodash:
+    description: Local interval start without separators or offset (YYYYMMDDTHHmmss).
+runs:
+  using: node24
+  main: dist/index.cjs

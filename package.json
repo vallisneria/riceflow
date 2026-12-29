@@ -1,0 +1,23 @@
+{
+  "name": "riceflow",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && esbuild src/index.ts --bundle --platform=node --target=node24 --minify --outfile=dist/index.cjs",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@actions/core": "^2.0.0",
+    "cron-parser": "^5.5.0",
+    "luxon": "^3.7.2"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.1",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}
