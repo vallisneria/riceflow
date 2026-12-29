@@ -1,0 +1,30 @@
+name: Inspect Schedule
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+      timezone: Asia/Seoul
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Inspect event payload
+        run: jq . "$GITHUB_EVENT_PATH"
+
+      - name: Run RiceFlow
+        id: riceflow
+        uses: ./
+        with:
+          timezone: Asia/Seoul
+
+      - name: Inspect RiceFlow outputs
+        env:
+          OUTPUTS: ${{ toJSON(steps.riceflow.outputs) }}
+        run: echo "$OUTPUTS" | jq .
