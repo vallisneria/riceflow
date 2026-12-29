@@ -1,6 +1,7 @@
 name: Inspect Schedule
 
 on:
+  workflow_dispatch:
   schedule:
     - cron: "3,13,23,33,43,53 * * * *"
       timezone: Asia/Seoul
@@ -22,6 +23,7 @@ jobs:
         id: riceflow
         uses: ./
         with:
+          cron: ${{ github.event.schedule || '*/10 * * * *' }}
           timezone: Asia/Seoul
 
       - name: Inspect RiceFlow outputs
