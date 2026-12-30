@@ -14,3 +14,13 @@ test('Workers weekdays 2-6 match Monday through Friday', () => {
   assert.deepEqual(run, interval({ cron: '0 0 * * MON-FRI', scheduledTime }));
   assert.equal(run.ds, '2026-01-02');
 });
+
+test('weekday steps stop at Saturday without wrapping to Sunday', () => {
+  const scheduledTime = Date.parse('2026-01-05T00:00Z'); // Monday
+  const run = (days: string) => interval({ cron: `0 0 * * ${days}`, scheduledTime });
+  const expected = run('2,4,6');
+  assert.equal(expected.ds, '2026-01-02'); // Friday
+  for (const days of ['2/2', 'mon/2', '2-7/2', '2,4/2']) {
+    assert.deepEqual(run(days), expected, days);
+  }
+});

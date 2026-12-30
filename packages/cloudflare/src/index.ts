@@ -31,6 +31,8 @@ export function interval(controller: Trigger, { outputTimezone = 'UTC' }: Output
       if (day < 1 || day > 7) throw new Error('Expected a weekday from 1 to 7.');
       return prefix + (Number(day) - 1);
     });
+    // cron-parser ends open steps at 7 (another Sunday). Workers stops at Saturday.
+    fields[4] = fields[4].replace(/(^|,)(\d+|[a-z]{3})\//gi, '$1$2-6/');
   }
   const createdAt = new Date(controller.scheduledTime).toISOString();
   return coreInterval(fields.join(' '), 'UTC', { createdAt }, outputTimezone);
