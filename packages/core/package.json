@@ -1,0 +1,18 @@
+{
+  "name": "@riceflow/core",
+  "version": "0.0.0",
+  "type": "module",
+  "exports": "./dist/index.js",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "cron-parser": "^5.5.0",
+    "luxon": "^3.7.2"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.1"
+  }
+}

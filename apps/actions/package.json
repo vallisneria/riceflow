@@ -1,0 +1,15 @@
+{
+  "name": "@riceflow/actions",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && esbuild src/index.ts --bundle --platform=node --target=node24 --minify --outfile=dist/index.cjs"
+  },
+  "dependencies": {
+    "@actions/core": "^2.0.0",
+    "@riceflow/core": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

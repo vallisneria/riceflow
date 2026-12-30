@@ -1,0 +1,14 @@
+{
+  "name": "@riceflow/cloudflare",
+  "version": "0.0.0",
+  "type": "module",
+  "exports": "./dist/index.js",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@riceflow/core": "workspace:*"
+  }
+}
