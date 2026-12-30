@@ -1,8 +1,17 @@
 {
   "name": "@riceflow/cloudflare",
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Airflow-style data intervals for Cloudflare Workers Cron Triggers.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vallisneria/riceflow.git",
+    "directory": "packages/cloudflare"
+  },
+  "publishConfig": { "access": "public" },
   "type": "module",
   "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": ["dist"],
   "scripts": {
     "build": "tsc",

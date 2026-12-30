@@ -6,6 +6,10 @@ Airflow-style data intervals for Cloudflare Workers.
 
 ### Cloudflare Workers
 
+```sh
+npm install @riceflow/cloudflare
+```
+
 ```js
 import { defineJob } from '@riceflow/cloudflare';
 
