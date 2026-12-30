@@ -1,5 +1,5 @@
 import * as core from '@actions/core';
-import { interval } from './interval.ts';
+import { interval } from '@riceflow/core';
 
 async function creationTime(): Promise<string> {
   const { GITHUB_API_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID } = process.env;
