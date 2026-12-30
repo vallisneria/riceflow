@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { interval } from '../src/interval.ts';
+import { interval } from '../src/index.ts';
 
 const daily = '0 0 * * *';
 

@@ -3,8 +3,7 @@
     "target": "ES2024",
     "module": "NodeNext",
     "strict": true,
-    "allowImportingTsExtensions": true,
-    "noEmit": true
-  },
-  "include": ["src", "test"]
+    "rewriteRelativeImportExtensions": true,
+    "declaration": true
+  }
 }
